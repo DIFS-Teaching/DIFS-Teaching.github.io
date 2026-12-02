@@ -1,17 +1,23 @@
 {
     "id": "p10_business",
-    "title": "IIS Integrita, konzistence a transakce",
+    "title": "IIS Business vrstva a transakce",
     "author": "Radek Burget <burgetr@fit.vut.cz>",
     "lang": "cs",
     "template": {
         "name": "fit",
         "properties": {
-            "footer": "IIS &ndash; Integrita, konzistence a transakce"
+            "footer": "IIS &ndash; Business vrstva a transakce"
         }
     },
     "contents": [
         "c000title.md",
-        "c010content.md",
+        "c010role.md",
+        "c020logika.md",
+        "c030pravidla.md",
+        "c040transakce.md",
+        "c050business_transakce.md",
+        "c060audit.md",
+        "c090shrnuti.md",
         "c999final.md"
     ]
 }
