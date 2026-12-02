@@ -1,109 +1,76 @@
-# XML -- Extensible Markup Language
+# Kde dnes potkáme XML
 
-- Serializační formát vycházející ze starších značkovacích jazyků
-- Orientovaný na dokumenty
-   - Odlišný způsob zápisu
-- Celá řada souvisejících technologií pro zpracování XML
-
----
-
-# XML dokumenty
-- Syntakticky obdobné jako v HTML
-- Hierarchické zanořování XML prvků (**elementů**)
-	- Každý element má _jméno_ a případně _atributy_
-	- Jeden **kořenový element**
-- Syntaktické rozdíly oproti HTML
-	- XML nedefinuje jména ani význam elementů a atributů – vše je dáno konkrétní aplikací
-	- Proto všechny značky jsou párové (parser nezná jejich význam)
-	- Hodnoty všech atributů musí být v uvozovkách
+- Webová API a klientské aplikace dnes používají hlavně JSON (viz serializace, API)
+- XML zůstává standardem pro **výměnu dokladů mezi organizacemi**
+	- přesně definovaná schémata, dlouhodobá stabilita, podpora elektronického podpisu
+- **E-government** – _datové schránky_ (SOAP rozhraní, podepsané zprávy), podání finanční správě (přiznání k DPH, kontrolní hlášení), ČSSZ, eRecept
+- **Bankovnictví** – ISO 20022: platební příkazy (`pain.001`), výpisy z účtu (`camt.053`), SEPA a SWIFT
+- **Identita** – _SAML 2.0_ (jednotné přihlášení, např. eduID.cz), podpisy _XAdES_
+- **Dokumenty a modely** – DOCX, XLSX, ODT, SVG, procesní modely _BPMN 2.0_
 
 ---
 
-# Příklad XML
+# Elektronická fakturace
 
-```json
-{
-   "firstName":"John",
-   "lastName":"Smith",
-   "address":{
-      "streetAddress":"21 2. street",
-      "city":"New York",
-      "state":"NY",
-      "postalCode":10021
-   },
-   "phoneNumbers":[
-      "212 555-1234",
-      "646 555-4567"
-   ]
-}
-```
-<!-- .element: class="col"  -->
+- **ISDOC** – český formát elektronické faktury (MV ČR, verze 6.0.2)
+	- podporují ho běžné české účetní systémy
+- **EN 16931** – evropská norma pro e-faktury, povoluje dvě XML syntaxe: _UBL 2.1_ a _UN/CEFACT CII_
+	- veřejní zadavatelé v EU musí takové faktury přijímat (směrnice 2014/55/EU)
+	- síť _Peppol_ pro výměnu dokladů (UBL)
+- Povinná e-fakturace v okolních státech
+	- Německo – _XRechnung_, _ZUGFeRD_ (PDF s vloženým XML), Polsko – _KSeF_
+- _ViDA_ (_VAT in the Digital Age_) – od 2030 povinná e-fakturace přeshraničních B2B plnění v EU
+
+---
+
+# Příklad: faktura ISDOC
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<person>
-   <address>
-      <city>New York</city>
-      <postalCode>10021</postalCode>
-      <state>NY</state>
-      <streetAddress>21 2. street</streetAddress>
-   </address>
-   <firstName>John</firstName>
-   <lastName>Smith</lastName>
-   <phoneNumbers>
-      <item>212 555-1234</item>
-      <item>646 555-4567</item>
-   </phoneNumbers>
-</person>
+<Invoice xmlns="http://isdoc.cz/namespace/2013" version="6.0.2">
+  <DocumentType>1</DocumentType>
+  <ID>FV-2026-0142</ID>
+  <IssueDate>2026-11-30</IssueDate>
+  <AccountingSupplierParty>
+    <Party>
+      <PartyIdentification><ID>12345678</ID></PartyIdentification>
+      <PartyName><Name>Dodavatel s.r.o.</Name></PartyName>
+      …
+  <InvoiceLines>
+    <InvoiceLine>
+      <InvoicedQuantity unitCode="h">10</InvoicedQuantity>
+      <LineExtensionAmount>12000</LineExtensionAmount>
+      <Item><Description>Vývoj modulu fakturace</Description></Item>
+      …
+  <LegalMonetaryTotal>
+    <PayableAmount>18150</PayableAmount>
+  </LegalMonetaryTotal>
+</Invoice>
 ```
-<!-- .element: class="col"  -->
+<!-- .element: style="font-size: 0.6em" -->
 
-
-- Záhlaví XML není nutné pro kódování UTF-8
-- Navíc kořenový element a elementy pro prvky kolekce
+- Úplný příklad: [faktura.isdoc](assets/faktura.isdoc)
 
 ---
 
-# Příklad XML -- Alternativně
+# Elementy nebo atributy?
 
-```json
-{
-   "firstName":"John",
-   "lastName":"Smith",
-   "address":{
-      "streetAddress":"21 2. street",
-      "city":"New York",
-      "state":"NY",
-      "postalCode":10021
-   },
-   "phoneNumbers":[
-      "212 555-1234",
-      "646 555-4567"
-   ]
-}
-```
-<!-- .element: class="col"  -->
+- Data lze zapsat jako obsah elementu i jako hodnotu atributu
 
 ```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<person>
-   <address
-      city="New York"
-      postalCode="10021"
-      state="NY"
-      streetAddress="21 2. street"/>
-   <firstName>John</firstName>
-   <lastName>Smith</lastName>
-   <phoneNumbers>
-      <item>212 555-1234</item>
-      <item>646 555-4567</item>
-   </phoneNumbers>
-</person>
+<InvoicedQuantity unitCode="h">10</InvoicedQuantity>
 ```
-<!-- .element: class="col"  -->
 
-- Atributy místo elementů
-- Prázdný element `<address />`
+```xml
+<InvoicedQuantity>
+  <Value>10</Value>
+  <UnitCode>h</UnitCode>
+</InvoicedQuantity>
+```
+
+- **Atributy** – jednoduché hodnoty bez vnitřní struktury, typicky _metadata_ (jednotka, měna, verze, jazyk)
+	- nelze je opakovat ani dále strukturovat
+- **Elementy** – vlastní data, struktury a kolekce
+- Volbu určuje autor formátu, zpracovávající aplikace se musí řídit schématem
 
 ---
 
@@ -111,28 +78,33 @@
 
 - Element může obsahovat směs vnořených elementů a textu
 
-```xml [9-10]
-<?xml version="1.0" encoding="UTF-8"?>
+```xml [3-4]
 <person>
    <firstName>John</firstName>
-   <lastName>Smith</lastName>
-   <phoneNumbers>
-      <item>212 555-1234</item>
-      <item>646 555-4567</item>
-   </phoneNumbers>
    <description>Mr. Smith is <strong>very important</strong> and
 		should be given <em>special care</em>.</description>
 </person>
 ```
 
-- Pořadí elementů může být významné (srov. s JSON)
-
+- Pořadí elementů je významné (srov. s JSON)
+- Typické pro dokumentové formáty (XHTML, DOCX, ODT), v datových formátech (ISDOC) se nepoužívá
 
 ---
 
-# Komponenty XML technologie
+# Jmenné prostory
 
-<!-- .slide: class="normal centered" -->
+- Dokument často kombinuje více formátů: faktura + podpis, SOAP obálka + zpráva, XSLT + HTML
+- **Jmenný prostor** (_namespace_) – identifikace formátu pomocí URI
+	- URI je jen jednoznačný identifikátor, nemusí na něm nic být
 
-![XML technologie](assets/technologie.svg)
+```xml
+<Invoice xmlns="http://isdoc.cz/namespace/2013" version="6.0.2">
+  <ID>FV-2026-0142</ID>
+  …
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">…</ds:Signature>
+</Invoice>
+```
+<!-- .element: style="font-size: 1em" -->
 
+- `xmlns="…"` – výchozí jmenný prostor, `xmlns:ds="…"` – prefix `ds`
+- Prefix je jen zkratka, podstatná je dvojice **(URI, jméno)** – nutné i v XPath a XSLT

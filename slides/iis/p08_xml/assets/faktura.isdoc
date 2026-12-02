@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="http://isdoc.cz/namespace/2013" version="6.0.2">
+  <DocumentType>1</DocumentType>
+  <ID>FV-2026-0142</ID>
+  <UUID>6F2C1B9A-3D4E-4F5A-8B7C-9D0E1F2A3B4C</UUID>
+  <IssueDate>2026-11-30</IssueDate>
+  <TaxPointDate>2026-11-30</TaxPointDate>
+  <VATApplicable>true</VATApplicable>
+  <ElectronicPossibilityAgreementReference/>
+  <LocalCurrencyCode>CZK</LocalCurrencyCode>
+  <CurrRate>1</CurrRate>
+  <RefCurrRate>1</RefCurrRate>
+  <AccountingSupplierParty>
+    <Party>
+      <PartyIdentification><ID>12345678</ID></PartyIdentification>
+      <PartyName><Name>Dodavatel s.r.o.</Name></PartyName>
+      <PostalAddress>
+        <StreetName>Božetěchova</StreetName>
+        <BuildingNumber>2</BuildingNumber>
+        <CityName>Brno</CityName>
+        <PostalZone>61200</PostalZone>
+        <Country><IdentificationCode>CZ</IdentificationCode><Name>Česká republika</Name></Country>
+      </PostalAddress>
+    </Party>
+  </AccountingSupplierParty>
+  <AccountingCustomerParty>
+    <Party>
+      <PartyIdentification><ID>87654321</ID></PartyIdentification>
+      <PartyName><Name>Odběratel a.s.</Name></PartyName>
+      <PostalAddress>
+        <StreetName>Kolejní</StreetName>
+        <BuildingNumber>4</BuildingNumber>
+        <CityName>Brno</CityName>
+        <PostalZone>61200</PostalZone>
+        <Country><IdentificationCode>CZ</IdentificationCode><Name>Česká republika</Name></Country>
+      </PostalAddress>
+    </Party>
+  </AccountingCustomerParty>
+  <InvoiceLines>
+    <InvoiceLine>
+      <ID>1</ID>
+      <InvoicedQuantity unitCode="h">10</InvoicedQuantity>
+      <LineExtensionAmount>12000</LineExtensionAmount>
+      <LineExtensionAmountTaxInclusive>14520</LineExtensionAmountTaxInclusive>
+      <LineExtensionTaxAmount>2520</LineExtensionTaxAmount>
+      <UnitPrice>1200</UnitPrice>
+      <UnitPriceTaxInclusive>1452</UnitPriceTaxInclusive>
+      <ClassifiedTaxCategory>
+        <Percent>21</Percent>
+        <VATCalculationMethod>0</VATCalculationMethod>
+      </ClassifiedTaxCategory>
+      <Item><Description>Vývoj modulu fakturace</Description></Item>
+    </InvoiceLine>
+    <InvoiceLine>
+      <ID>2</ID>
+      <InvoicedQuantity unitCode="ks">1</InvoicedQuantity>
+      <LineExtensionAmount>3000</LineExtensionAmount>
+      <LineExtensionAmountTaxInclusive>3630</LineExtensionAmountTaxInclusive>
+      <LineExtensionTaxAmount>630</LineExtensionTaxAmount>
+      <UnitPrice>3000</UnitPrice>
+      <UnitPriceTaxInclusive>3630</UnitPriceTaxInclusive>
+      <ClassifiedTaxCategory>
+        <Percent>21</Percent>
+        <VATCalculationMethod>0</VATCalculationMethod>
+      </ClassifiedTaxCategory>
+      <Item><Description>Licence – roční podpora</Description></Item>
+    </InvoiceLine>
+  </InvoiceLines>
+  <TaxTotal>
+    <TaxSubTotal>
+      <TaxableAmount>15000</TaxableAmount>
+      <TaxAmount>3150</TaxAmount>
+      <TaxInclusiveAmount>18150</TaxInclusiveAmount>
+      <AlreadyClaimedTaxableAmount>0</AlreadyClaimedTaxableAmount>
+      <AlreadyClaimedTaxAmount>0</AlreadyClaimedTaxAmount>
+      <AlreadyClaimedTaxInclusiveAmount>0</AlreadyClaimedTaxInclusiveAmount>
+      <DifferenceTaxableAmount>15000</DifferenceTaxableAmount>
+      <DifferenceTaxAmount>3150</DifferenceTaxAmount>
+      <DifferenceTaxInclusiveAmount>18150</DifferenceTaxInclusiveAmount>
+      <TaxCategory><Percent>21</Percent></TaxCategory>
+    </TaxSubTotal>
+    <TaxAmount>3150</TaxAmount>
+  </TaxTotal>
+  <LegalMonetaryTotal>
+    <TaxExclusiveAmount>15000</TaxExclusiveAmount>
+    <TaxInclusiveAmount>18150</TaxInclusiveAmount>
+    <AlreadyClaimedTaxExclusiveAmount>0</AlreadyClaimedTaxExclusiveAmount>
+    <AlreadyClaimedTaxInclusiveAmount>0</AlreadyClaimedTaxInclusiveAmount>
+    <DifferenceTaxExclusiveAmount>15000</DifferenceTaxExclusiveAmount>
+    <DifferenceTaxInclusiveAmount>18150</DifferenceTaxInclusiveAmount>
+    <PayableRoundingAmount>0</PayableRoundingAmount>
+    <PaidDepositsAmount>0</PaidDepositsAmount>
+    <PayableAmount>18150</PayableAmount>
+  </LegalMonetaryTotal>
+</Invoice>

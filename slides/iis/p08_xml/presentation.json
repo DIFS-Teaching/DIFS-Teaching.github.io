@@ -1,20 +1,21 @@
 {
     "id": "p08_xml",
-    "title": "IIS Technologie XML",
+    "title": "IIS XML – nezbytné minimum",
     "author": "Radek Burget <burgetr@fit.vut.cz>",
     "lang": "cs",
     "template": {
         "name": "fit",
         "properties": {
-            "footer": "IIS &ndash; Technologie XML"
+            "footer": "IIS &ndash; XML &ndash; nezbytné minimum"
         }
     },
     "contents": [
         "c000title.md",
         "c010uvod.md",
         "c020schema.md",
-        "c030dom.md",
-        "c040xsl.md",
+        "c030zpracovani.md",
+        "c040xslt.md",
+        "c090shrnuti.md",
         "c999final.md"
     ]
 }
