@@ -295,7 +295,68 @@ comments: >
 
 - Záhlaví XML není nutné pro kódování UTF-8
 - Navíc kořenový element a elementy pro prvky kolekce
-- Alternativní zápisy (atributy místo elementů) a další detaily v p08
+
+---
+
+# Příklad XML
+
+```json
+{
+   "firstName":"John",
+   "lastName":"Smith",
+   "address":{
+      "streetAddress":"21 2. street",
+      "city":"New York",
+      "state":"NY",
+      "postalCode":"10021"
+   },
+   "phoneNumbers":["212 555-1234", "646 555-4567"]
+}
+```
+<!-- .element: class="col"  -->
+
+```xml [1-15|3-7]
+<?xml version="1.0" encoding="UTF-8"?>
+<person>
+   <address
+      city="New York"
+      postalCode="10021"
+      state="NY"
+      streetAddress="21 2. street"/>
+   <firstName>John</firstName>
+   <lastName>Smith</lastName>
+   <phoneNumbers>
+      <item>212 555-1234</item>
+      <item>646 555-4567</item>
+   </phoneNumbers>
+</person>
+```
+<!-- .element: class="col"  -->
+
+- Atributy místo elementů
+- Prázdný element `<address />`
+
+---
+
+# Mixed content
+
+- Element může obsahovat směs vnořených elementů a textu
+
+```xml [1-11|9-10]
+<?xml version="1.0" encoding="UTF-8"?>
+<person>
+   <firstName>John</firstName>
+   <lastName>Smith</lastName>
+   <phoneNumbers>
+      <item>212 555-1234</item>
+      <item>646 555-4567</item>
+   </phoneNumbers>
+   <description>Mr. Smith is <strong>very important</strong> and
+		should be given <em>special care</em>.</description>
+</person>
+```
+
+- Pořadí elementů může být významné (srov. s JSON)
 
 ---
 
